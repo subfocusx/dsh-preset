@@ -514,3 +514,9 @@
   /* icon-only keeps the active stop visible: a dot marks a non-default effort */
   .dsa-effort-select.is-compact.is-set .dsa-effort-button::after { content: ''; width: 4px; height: 4px; margin-left: 2px; border-radius: 50%; background: var(--dsw-alias-brand-primary); }
 }
+
+/* 320px Androids miss a single row by ~1px: drop the caret, keep the icon. */
+@media (max-width: 340px) {
+  .dsa-trigger { padding: 0 3px; }
+  .dsa-effort-caret { display: none; }
+}
