@@ -9,7 +9,7 @@ import z from '@deepseek-ai/schemastery'
 import fs from 'node:fs'
 import path from 'node:path'
 
-export const name = 'dsa-preset'
+export const name = 'dsh-preset'
 export const inject = ['tools', 'credentials', 'webServer', 'llm', 'settings']
 
 function debugLog(msg) {
@@ -17,7 +17,7 @@ function debugLog(msg) {
     const home = process.env.DSH_HOME?.trim()
       ? process.env.DSH_HOME
       : path.join(process.env.USERPROFILE || process.env.HOME || '.', '.dsh')
-    const dir = path.join(home, 'storage', 'dsa-preset')
+    const dir = path.join(home, 'storage', 'dsh-preset')
     fs.mkdirSync(dir, { recursive: true })
     fs.appendFileSync(path.join(dir, 'debug.log'), `${new Date().toISOString()} ${msg}\n`)
   } catch { /* debug log write failures never affect runtime */ }
@@ -78,7 +78,7 @@ export function apply(ctx, config = {}) {
         ? ctx.settings.describe({ redactSecrets: false })
         : []
       debugLog(`describe ns: [${list.map(d => String(d.ns)).join(', ')}]`)
-      const ownId = ctx.fiber?.entry?.options?.id ?? 'dsa-preset'
+      const ownId = ctx.fiber?.entry?.options?.id ?? 'dsh-preset'
       debugLog(`own visible: ${list.some(d => String(d.ns) === ownId)}  fiber.state now=${ctx.fiber?.state}`)
     } catch (error) {
       debugLog(`describe failed: ${error?.stack || error}`)

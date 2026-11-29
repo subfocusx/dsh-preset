@@ -8,10 +8,10 @@ import { ensureSelectionCompatibility, ensureSelectionReasoning, isSameSelection
 import { holdLastGood, isSettledStatus } from './trigger-stability.ts'
 import type { ModelChoice, PaletteProps, Selection } from './types.ts'
 
-const FAVORITES_KEY = 'dsa-preset:favorites:v1'
-const RECENTS_KEY = 'dsa-preset:recents:v1'
+const FAVORITES_KEY = 'dsh-preset:favorites:v1'
+const RECENTS_KEY = 'dsh-preset:recents:v1'
 /** Per-model effort memory: choiceKey -> reasoningEffort ('' = provider default). */
-const EFFORTS_KEY = 'dsa-preset:efforts:v1'
+const EFFORTS_KEY = 'dsh-preset:efforts:v1'
 type ModelPaletteView = 'models'
 
 interface ModelBadges {
@@ -64,12 +64,29 @@ function loadBadgeIndex(api: PaletteProps['api']): Promise<Map<string, Map<strin
   return badgePromise
 }
 
+/** Pre-rename keys kept readable so upgrades do not drop favorites/recents. */
+const LEGACY_PREFIX = 'dsa-preset:'
+
+function readRaw(key: string): string | null {
+  try {
+    const own = localStorage.getItem(key)
+    if (own !== null) return own
+    if (!key.startsWith('dsh-preset:')) return null
+    const legacy = localStorage.getItem(LEGACY_PREFIX + key.slice('dsh-preset:'.length))
+    if (legacy === null) return null
+    localStorage.setItem(key, legacy)
+    return legacy
+  } catch {
+    return null
+  }
+}
+
 function readStoredList(key: string): string[] {
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(key) ?? '[]')
+    const parsed: unknown = JSON.parse(readRaw(key) ?? '[]')
     return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : []
   } catch (error) {
-    console.warn(`[dsa-preset] ignored invalid ${key}`, error)
+    console.warn(`[dsh-preset] ignored invalid ${key}`, error)
     return []
   }
 }
@@ -78,7 +95,7 @@ function writeStoredList(key: string, values: readonly string[]): void {
   try {
     localStorage.setItem(key, JSON.stringify(values))
   } catch (error) {
-    console.warn(`[dsa-preset] failed to persist ${key}`, error)
+    console.warn(`[dsh-preset] failed to persist ${key}`, error)
   }
 }
 
@@ -93,7 +110,7 @@ function useStoredList(key: string): [string[], (next: string[]) => void] {
 
 function readStoredRecord(key: string): Record<string, string> {
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(key) ?? '{}')
+    const parsed: unknown = JSON.parse(readRaw(key) ?? '{}')
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {}
     return Object.fromEntries(
       Object.entries(parsed as Record<string, unknown>).filter(
@@ -101,7 +118,7 @@ function readStoredRecord(key: string): Record<string, string> {
       ),
     )
   } catch (error) {
-    console.warn(`[dsa-preset] ignored invalid ${key}`, error)
+    console.warn(`[dsh-preset] ignored invalid ${key}`, error)
     return {}
   }
 }
@@ -110,7 +127,7 @@ function writeStoredRecord(key: string, values: Readonly<Record<string, string>>
   try {
     localStorage.setItem(key, JSON.stringify(values))
   } catch (error) {
-    console.warn(`[dsa-preset] failed to persist ${key}`, error)
+    console.warn(`[dsh-preset] failed to persist ${key}`, error)
   }
 }
 
@@ -242,6 +259,39 @@ function EffortSelect({ value, options, defaultLabel, label, disabled, compact =
  * button's own explicit width); `contentKey` must change whenever the
  * visible content changes.
  */
+/**
+ * 'DeepSeek V4.1 Flash 1017' -> 'V4.1 Flash' for the phone chip: the brand
+ * prefix and a trailing numeric revision route say nothing on a 400px toolbar.
+ * Anything that does not match that shape is shown untouched, and the full
+ * name stays in the trigger's title/aria label and in the palette list.
+ */
+function compactModelLabel(name: string): string {
+  const tokens = name.trim().split(/\s+/u)
+  if (tokens.length < 3) return name
+  const head = tokens[0]
+  const tail = tokens[tokens.length - 1]
+  const brandLike = /^[A-Za-z][A-Za-z0-9.+-]*$/u.test(head) && !/\d/u.test(head)
+  const revisionLike = /^\d{2,}$/u.test(tail)
+  if (!brandLike || !revisionLike) return name
+  return tokens.slice(1, -1).join(' ')
+}
+
+const PHONE_QUERY = '(max-width: 560px)'
+
+/** Mirrors the stylesheet's phone breakpoint so JS and CSS agree on the layout. */
+function usePhoneLayout(): boolean {
+  const subscribe = (onChange: () => void): (() => void) => {
+    const media = window.matchMedia(PHONE_QUERY)
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(PHONE_QUERY).matches,
+    () => false,
+  )
+}
+
 function useAnimatedWidth(contentKey: string, horizontalPadding: number) {
   const innerRef = useRef<HTMLSpanElement | null>(null)
   const [width, setWidth] = useState<number | null>(null)
@@ -534,9 +584,11 @@ export function ModelPalette({ locked, available, directory, load, select, api, 
   lastProviderRef.current = heldProvider.last
   const providerLabel = heldProvider.value ?? snapshot.current?.provider
   // Animated (not reserved) seat width: content-sized, glides on switches.
+  const phone = usePhoneLayout()
+  const triggerLabel = phone ? compactModelLabel(currentLabel) : currentLabel
   const { innerRef: triggerInnerRef, width: triggerWidth } = useAnimatedWidth(
-    `${currentLabel} | ${providerLabel ?? ''}`,
-    16, // .dsa-trigger horizontal padding 0 8px
+    `${triggerLabel} | ${providerLabel ?? ''}`,
+    phone ? 12 : 16, // .dsa-trigger horizontal padding: 0 6px on phones, 0 8px otherwise
   )
   const currentReasoning = current?.model.reasoning
   const currentKey = snapshot.current === null ? null : choiceKey(snapshot.current.provider, snapshot.current.model)
@@ -592,7 +644,7 @@ export function ModelPalette({ locked, available, directory, load, select, api, 
       <button
         type="button"
         className="dsa-trigger"
-        style={triggerWidth === null ? undefined : { width: triggerWidth }}
+        style={triggerWidth === null ? undefined : ({ '--dsa-trigger-w': `${triggerWidth}px` } as React.CSSProperties)}
         disabled={locked || !available}
         onClick={toggleQuick}
         onContextMenu={event => { event.preventDefault(); setQuickOpen(false); show() }}
@@ -603,7 +655,7 @@ export function ModelPalette({ locked, available, directory, load, select, api, 
       >
         <span className="dsa-trigger-inner" ref={triggerInnerRef}>
           <span className="dsa-trigger-icon" aria-hidden="true">⌘</span>
-          <span className="dsa-trigger-model">{currentLabel}</span>
+          <span className="dsa-trigger-model">{triggerLabel}</span>
           {snapshot.current !== null && (
             <span className="dsa-trigger-provider" title={providerLabel}>
               <ProviderIcon id={providerMeta(snapshot.current.provider).icon} size={12} colored />

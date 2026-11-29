@@ -49,7 +49,7 @@ interface MediaApiFailure {
   error?: { message?: string }
 }
 
-const API_BASE = '/dsa-preset/api/media'
+const API_BASE = '/dsh-preset/api/media'
 
 export function mediaModelNeedsConfirmation(model: MediaModel, allowPaid: boolean): boolean {
   return !model.free && !allowPaid

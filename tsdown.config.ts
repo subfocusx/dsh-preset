@@ -2,9 +2,9 @@ import { readFile } from 'node:fs/promises'
 import { basename, dirname, relative, resolve as resolvePath } from 'node:path'
 import type { UserConfig } from 'tsdown'
 
-const PLUGIN_ID = 'dsa-preset'
+const PLUGIN_ID = 'dsh-preset'
 const CLIENT_EXTERNALS = ['react', 'react-dom', 'react/jsx-runtime']
-const CSS_PREFIX = '\0dsa-preset-css:'
+const CSS_PREFIX = '\0dsh-preset-css:'
 const CSS_SUFFIX = '.mjs'
 
 export default [
@@ -33,7 +33,7 @@ export default [
       'import.meta.env': JSON.stringify({ MODE: process.env.NODE_ENV ?? 'production' }),
     },
     plugins: [{
-      name: 'dsa-preset-css',
+      name: 'dsh-preset-css',
       resolveId(source: string, importer: string | undefined) {
         if (!source.endsWith('.css')) return null
         if (importer === undefined) throw new Error(`cannot resolve CSS ${source} without importer`)
@@ -84,7 +84,7 @@ export default [
       'import.meta.env': JSON.stringify({ MODE: process.env.NODE_ENV ?? 'development' }),
     },
     plugins: [{
-      name: 'dsa-preset-css',
+      name: 'dsh-preset-css',
       resolveId(source: string, importer: string | undefined) {
         if (!source.endsWith('.css')) return null
         if (importer === undefined) throw new Error(`cannot resolve CSS ${source} without importer`)

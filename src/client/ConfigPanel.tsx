@@ -83,7 +83,7 @@ interface ConfigPanelProps {
 }
 
 const SETTINGS_NAMESPACE = 'llm-pi-ai'
-const RETRY_SETTINGS_NAMESPACE = 'dsa-preset'
+const RETRY_SETTINGS_NAMESPACE = 'dsh-preset'
 const MAX_REQUEST_RETRIES = 1_000
 const PROTOCOL_SCAN_BATCH_SIZE = 100
 const PROTOCOLS = ['openai-completions', 'openai-responses', 'anthropic-messages'] as const
@@ -718,7 +718,7 @@ export function ConfigPanel({ api, isLoopback, mode = 'config', onSwitchMode, t 
     void enrichCatalogModels(providerId, current).then((resolved) => {
       setLiveCatalogModels(catalog => ({ ...catalog, [providerId]: resolved }))
     }).catch((cause) => {
-      console.error('[dsa-preset] catalog metadata resolution failed', cause)
+      console.error('[dsh-preset] catalog metadata resolution failed', cause)
     })
   }, [creating, enrichCatalogModels, explicitModels.length, providerId])
 
@@ -2066,7 +2066,7 @@ export function ConfigPanel({ api, isLoopback, mode = 'config', onSwitchMode, t 
           </div>
         </div>
         {catalogBacked && <div className="dsa-config-catalog-note">{t('config.catalogModelsManaged')}</div>}
-        <datalist id="dsa-preset-options">
+        <datalist id="dsh-preset-options">
           {registry.presets.map(preset => <option key={preset.id} value={preset.name}>{preset.name}</option>)}
         </datalist>
 
@@ -2148,7 +2148,7 @@ export function ConfigPanel({ api, isLoopback, mode = 'config', onSwitchMode, t 
                     <label className="dsa-media-field">
                       <span>{t('config.preset')}</span>
                       <input
-                        list="dsa-preset-options"
+                        list="dsh-preset-options"
                         value={selectedPreset !== undefined ? selectedPreset.name : selectedPresetId}
                         disabled={readOnly}
                         onChange={event => {

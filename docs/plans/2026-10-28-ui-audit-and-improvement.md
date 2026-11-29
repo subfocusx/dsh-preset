@@ -1,8 +1,8 @@
-# UI Audit & Improvement Plan — dsa-preset v0.16.3
+# UI Audit & Improvement Plan — dsh-preset v0.16.3
 
 ## Goal
 
-Провести аудит интерфейса плагина `dsa-preset` (командная палитра моделей, конфиг провайдеров, медиа-генерация, релеи) по методологии `frontend-design` и зафиксировать поэтапный план улучшений UI/UX без изменения реализации (только план). Критерии приёмки: план содержит контекст продукта, выявленные точки роста, приоритизированные задачи с путями/символами, проверяемые критерии и риски.
+Провести аудит интерфейса плагина `dsh-preset` (командная палитра моделей, конфиг провайдеров, медиа-генерация, релеи) по методологии `frontend-design` и зафиксировать поэтапный план улучшений UI/UX без изменения реализации (только план). Критерии приёмки: план содержит контекст продукта, выявленные точки роста, приоритизированные задачи с путями/символами, проверяемые критерии и риски.
 
 ## Context
 
@@ -15,7 +15,7 @@
 - `src/client/MediaPanel.tsx` (~252) — генерация image/video + статус задач + скачивание.
 - `src/client/RelayPanel.tsx` (~177) — baiRelay + шаблоны релеев (copyable).
 - `src/client/style.css` (415) — токены, диалоги/карточки/гриды, брейкпоинты 680/760/820 px.
-- `src/client/locales.ts` (~700 ключей, NS `dsa-preset`) — zh+en.
+- `src/client/locales.ts` (~700 ключей, NS `dsh-preset`) — zh+en.
 - `src/client/provider-catalog.ts` (~183) — шаблоны `CUSTOM/SUBSCRIPTION/CATALOG`, 60+ встроенных провайдеров, `providerMeta` regex-матчер бренда, `BRAND_COLORS`.
 - `src/client/ProviderIcon.tsx` (~182) — инлайн-монохромные `GLYPHS`, `providerBrandColor`.
 - `src/client/types.ts` (~78) — `PaletteProps`, `DirectorySnapshot`, `ModelChoice`.

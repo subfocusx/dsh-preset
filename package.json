@@ -1,6 +1,6 @@
 {
-  "name": "dsa-preset",
-  "version": "0.16.3",
+  "name": "dsh-preset",
+  "version": "0.17.0",
   "description": "Model command palette and provider configuration panel for DeepSeek Harness.",
   "type": "module",
   "main": "lib/index.js",

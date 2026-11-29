@@ -1,4 +1,4 @@
-export const NS = 'dsa-preset'
+export const NS = 'dsh-preset'
 
 export const en = {
   'trigger.fallback': 'Select model',
@@ -306,7 +306,7 @@ export const en = {
   'relay.subtitle': 'Inspect the built-in relay and configure reusable fixed routes',
   'relay.intro': 'When a provider canonical domain is unreachable because of local DNS, TLS, or routing, let the DSH plugin backend connect through a verified reachable entry.',
   'relay.builtIn': 'Loopback only Â· fixed target',
-  'relay.howTitle': 'The relay is provided by dsa-preset',
+  'relay.howTitle': 'The relay is provided by dsh-preset',
   'relay.howDescription': 'It is not another plugin or a VPN. DSH sends the original API request to the local relay, which stays with the same provider; B.AI changes only the connection strategy, never the provider or model.',
   'relay.routeAria': 'Relay request route',
   'relay.routeDsh': 'DSH provider',
@@ -336,7 +336,7 @@ export const en = {
   'relay.extendDescription': 'providerRelays adds multiple named, fixed-destination, loopback-only HTTPS relays without changing plugin source.',
   'relay.extendStepOne': 'Confirm the key is valid and find an alternate HTTPS host that reaches the same provider service.',
   'relay.extendStepTwo': 'Configure the connection host, original API Host, TLS SNI, certificate name, and allowed path prefix under providerRelays.',
-  'relay.extendStepThree': 'Restart dsh web, change the provider Base URL to the local /dsa-preset/api/relay/<id>/v1 address, and run Check connection.',
+  'relay.extendStepThree': 'Restart dsh web, change the provider Base URL to the local /dsh-preset/api/relay/<id>/v1 address, and run Check connection.',
   'relay.genericBaseUrl': 'Example Provider Base URL:',
   'relay.copyGenericBaseUrl': 'Copy example Base URL',
   'relay.copyGenericConfig': 'Copy generic relay template',

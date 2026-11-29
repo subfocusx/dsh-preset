@@ -1,6 +1,7 @@
 import type { ClientRemote, ConnectionHandle } from '@deepseek-ai/dsh-api-remotes/client'
 import { ModelPalette } from './ModelPalette.tsx'
 import { en, NS } from './locales.ts'
+import { installMobileViewportFix } from './mobile-viewport.ts'
 import { paletteApi } from './remote-compat.ts'
 import type { DirectoryStore, PaletteProps, Selection, SelectionOutcome } from './types.ts'
 import './style.css'
@@ -59,7 +60,8 @@ export const inject = [
 
 export function apply(ctx: ClientContext): void {
   const connection = ctx.get('connection')
-  ctx.effect(() => ctx.locale.register(NS, { en }), 'dsa-preset: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { en }), 'dsh-preset: dictionaries')
+  ctx.effect(() => installMobileViewportFix(), 'dsh-preset: mobile viewport')
   ctx.inject(['slots', 'modelDirectories', 'sessions'], (scope) => {
     scope.slots.inject(
       'conversation.input.model',
@@ -67,7 +69,7 @@ export function apply(ctx: ClientContext): void {
         name: 'conversation.input.model',
         locale: NS,
         priority: -2,
-        registrant: 'dsa-preset',
+        registrant: 'dsh-preset',
         inject: (sessionId) => {
           const directory = scope.modelDirectories.directoryFor(sessionId)
           const available = scope.sessions.subagentAddress(sessionId) === undefined
@@ -76,7 +78,7 @@ export function apply(ctx: ClientContext): void {
             directory: directory.store,
             load: () => {
               if (available) directory.load().catch((error) => {
-                console.error('[dsa-preset] model directory load failed', error)
+                console.error('[dsh-preset] model directory load failed', error)
               })
             },
             select: async (selection: Selection) => {
@@ -84,7 +86,7 @@ export function apply(ctx: ClientContext): void {
               try {
                 return await directory.select(selection)
               } catch (error) {
-                console.error('[dsa-preset] model selection failed', error)
+                console.error('[dsh-preset] model selection failed', error)
                 return undefined
               }
             },
@@ -93,7 +95,7 @@ export function apply(ctx: ClientContext): void {
           }
         },
       }, ModelPalette),
-      'dsa-preset: composer model seat',
+      'dsh-preset: composer model seat',
     )
   })
 }

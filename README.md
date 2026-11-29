@@ -1,4 +1,4 @@
-# dsa-preset
+# dsh-preset
 
 A plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) that replaces the built-in model selector with a command palette. Press **Alt+M** anywhere in the Web UI to search, filter, and switch models across configured providers.
 
@@ -9,6 +9,10 @@ dsh plugin --profile web add github:subfocusx/dsh-preset
 ```
 
 Restart `dsh web`, then press **Alt+M** or click the model trigger in the composer area.
+
+## Mobile
+
+The plugin is tuned for phone screens: the composer trigger collapses to a short model label, the composer toolbar stays on one row from 360px up, and the palette opens as a full-height sheet with a provider chip row, 44px touch rows and a safe-area-aware footer. It also opts the page into `interactive-widget=resizes-content`, so an Android keyboard shrinks the layout viewport instead of leaving the shell floating above the bottom edge after dismissal.
 
 ## Features
 
@@ -22,10 +26,10 @@ Restart `dsh web`, then press **Alt+M** or click the model trigger in the compos
 
 ## Configuration
 
-All settings live in the `dsa-preset` profile patch namespace. Every field is optional:
+All settings live in the `dsh-preset` profile patch namespace. Every field is optional:
 
 ```yaml
-- id: dsa-preset
+- id: dsh-preset
   config:
     openrouterMedia:
       enabled: false

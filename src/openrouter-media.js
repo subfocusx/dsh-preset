@@ -6,7 +6,7 @@ import { basename, extname, isAbsolute, join, resolve } from 'node:path'
 import { hasManualPaidAcknowledgement } from './media-protocol.ts'
 
 const API_BASE = 'https://openrouter.ai/api/v1'
-const MEDIA_API_PATH = '/dsa-preset/api/media'
+const MEDIA_API_PATH = '/dsh-preset/api/media'
 const REQUEST_TIMEOUT_MS = 180_000
 const DOWNLOAD_TIMEOUT_MS = 600_000
 const REQUEST_BODY_LIMIT = 1_048_576
@@ -31,11 +31,11 @@ export function registerOpenRouterMedia(ctx, rawConfig) {
     status: videoStatusTool(ctx, config),
     download: videoDownloadTool(ctx, config),
   }
-  ctx.effect(() => ctx.tools.register(tools.models), 'dsa-preset: OpenRouter media catalog tool')
-  ctx.effect(() => ctx.tools.register(tools.image), 'dsa-preset: OpenRouter image tool')
-  ctx.effect(() => ctx.tools.register(tools.video), 'dsa-preset: OpenRouter video submit tool')
-  ctx.effect(() => ctx.tools.register(tools.status), 'dsa-preset: OpenRouter video status tool')
-  ctx.effect(() => ctx.tools.register(tools.download), 'dsa-preset: OpenRouter video download tool')
+  ctx.effect(() => ctx.tools.register(tools.models), 'dsh-preset: OpenRouter media catalog tool')
+  ctx.effect(() => ctx.tools.register(tools.image), 'dsh-preset: OpenRouter image tool')
+  ctx.effect(() => ctx.tools.register(tools.video), 'dsh-preset: OpenRouter video submit tool')
+  ctx.effect(() => ctx.tools.register(tools.status), 'dsh-preset: OpenRouter video status tool')
+  ctx.effect(() => ctx.tools.register(tools.download), 'dsh-preset: OpenRouter video download tool')
   ctx.effect(() => ctx.webServer.register({
     kind: 'prefix',
     path: MEDIA_API_PATH,
@@ -46,7 +46,7 @@ export function registerOpenRouterMedia(ctx, rawConfig) {
       status: (args, signal) => tools.status.execute(args, { signal }),
       download: (args, signal) => tools.download.execute(args, { signal }),
     }),
-  }), 'dsa-preset: direct media API')
+  }), 'dsh-preset: direct media API')
 }
 
 export function createMediaApiHandler(actions) {

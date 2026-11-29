@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.17.0 - 2026-11-29
+
+- Renamed the package `dsa-preset` -> `dsh-preset` to match the repository: npm name, loader entry id, `/dsh-preset/api/*` routes, locale namespace, storage folder and log tags. Old localStorage keys (`dsa-preset:favorites|recents|efforts`) are read once and copied to the new names, so favorites and per-model reasoning effort survive the upgrade.
+- Mobile composer: at <=560px the trigger drops the command icon and provider badge, shows a short model label ("V4.1 Flash" instead of "DeepSeek V4.1 Flash 1017", full name stays in the tooltip/palette), and the effort stop loses its extra padding. The composer toolbar now stays on a single row on 360px-wide Androids (was two rows, +40px per composer) and from 375px up.
+- Mobile palette: at <=680px the command palette becomes a full-height sheet (`100dvh`, no rounded frame) with a horizontally scrollable provider/filter chip row, 44px+ touch rows, a stacked footer and safe-area padding. The animated trigger width no longer overrides the phone width.
+- Mobile keyboard: opt into `interactive-widget=resizes-content` (Chrome Android 108+ defaults to `resizes-visual`, which lets the layout viewport keep its keyboard-open geometry and leaves the shell floating above the bottom edge after the keyboard is dismissed). On engines that ignore the hint (iOS) the leftover scroll offset is reset once the keyboard closes.
+
 ## 0.15.1 - 2026-09-20
 
 - OpenRouter media tools are now zero-config and enabled by default: they reuse the OPENROUTER_API_KEY already stored in DSH credentials (the same key chat routes use) and write outputs to ~/.dsh/media-output, so the media panel stops erroring with unregistered endpoints on fresh installs. `enabled: false` opts out and every field stays overridable via plugin config.
