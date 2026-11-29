@@ -311,7 +311,7 @@
   .dsa-trigger-icon, .dsa-trigger-provider { display: none; }
   .dsa-trigger-model { max-width: min(38vw, 150px); font-size: 12.5px; }
   .dsa-trigger-inner { min-width: 0; }
-  .dsa-quick { left: auto; right: 0; min-width: 0; max-width: calc(100vw - 20px); max-height: 60vh; }
+  .dsa-quick { left: auto; right: 0; min-width: min(260px, calc(100vw - 24px)); max-width: calc(100vw - 24px); max-height: 60vh; }
 }
 
 /* 360-375px Androids land 3px over a single toolbar row; trimming the two
