@@ -5,7 +5,7 @@ import { formatTokenCount, REASONING_LEVELS } from './model-config.ts'
 import { ProviderIcon } from './ProviderIcon.tsx'
 import { providerMeta } from './provider-catalog.ts'
 import { ensureSelectionCompatibility, ensureSelectionReasoning, isSameSelection as isSameLiveSelection, mayNeedReasoningCompatibility } from './selection-compatibility.ts'
-import { holdLastGood, isSettledStatus } from './trigger-stability.ts'
+import { firstDisplayable, holdLastGood, isSettledStatus } from './trigger-stability.ts'
 import type { ModelChoice, PaletteProps, Selection } from './types.ts'
 
 const FAVORITES_KEY = 'dsh-preset:favorites:v1'
@@ -169,7 +169,9 @@ function EffortSelect({ value, options, defaultLabel, label, disabled, compact =
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   // Unconditional: keeps hook order stable across compact/non-compact use.
-  const compactActiveName = value === '' ? defaultLabel : (options.find(option => option.id === value)?.name ?? value)
+  const compactActiveName = value === ''
+    ? defaultLabel
+    : firstDisplayable(options.find(option => option.id === value)?.name, value, defaultLabel)
   const { innerRef: effortInnerRef, width: effortWidth } = useAnimatedWidth(compactActiveName, 20)
   useEffect(() => {
     if (!menuOpen) return
@@ -579,10 +581,12 @@ export function ModelPalette({ locked, available, directory, load, select, api, 
   const settled = isSettledStatus(snapshot.status)
   const heldLabel = holdLastGood(current?.model.name, lastLabelRef.current, settled)
   lastLabelRef.current = heldLabel.last
-  const currentLabel = heldLabel.value ?? snapshot.current?.model ?? t('trigger.fallback')
+  // Empty strings are not labels: a blank catalog name used to win the `??`
+  // chain and collapse the trigger to its bare icon.
+  const currentLabel = firstDisplayable(heldLabel.value, snapshot.current?.model, t('trigger.fallback'))
   const heldProvider = holdLastGood(current?.provider.name, lastProviderRef.current, settled)
   lastProviderRef.current = heldProvider.last
-  const providerLabel = heldProvider.value ?? snapshot.current?.provider
+  const providerLabel = firstDisplayable(heldProvider.value, snapshot.current?.provider)
   // Animated (not reserved) seat width: content-sized, glides on switches.
   const phone = usePhoneLayout()
   const triggerLabel = phone ? compactModelLabel(currentLabel) : currentLabel

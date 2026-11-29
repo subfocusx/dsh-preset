@@ -520,3 +520,23 @@
   .dsa-trigger { padding: 0 3px; }
   .dsa-effort-caret { display: none; }
 }
+
+/* Composer compaction contract (DSH `InputBar` control row).
+   When the toolbar cannot fit the expanded controls it marks the row
+   `data-model-compact` and flips `--dsh-composer-model-text-display` to none
+   so the seat collapses to its icon. The built-in `ModelSelect` honours that
+   variable; this seat kept a full-width trigger inside a row that had already
+   given up, so the card squeezed the chip down to its bare glyph after the
+   row tightened (approval takeover, an extra trailing control, a narrower
+   window). The animated width has to give way as well: `--dsa-trigger-w` was
+   measured with the text on screen. */
+.dsa-trigger-model { display: var(--dsh-composer-model-text-display, inline); }
+.dsa-trigger-provider { display: var(--dsh-composer-model-text-display, inline-flex); }
+[data-model-compact] .dsa-launcher { flex: none; }
+[data-model-compact] .dsa-trigger { width: auto; max-width: none; padding: 0 7px; }
+[data-model-compact] .dsa-trigger-icon { display: inline; }
+
+/* A seat chip must stay a chip: below this it stops reading as a control and
+   turns into a stray glyph between the tools and the send button. */
+.dsa-trigger { min-width: 40px; }
+.dsa-effort-button { min-width: 30px; }

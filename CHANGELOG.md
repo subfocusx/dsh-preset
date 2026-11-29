@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.1 - 2026-11-29
+
+- Composer seat: a blank display name is no longer treated as a label. The host can settle a catalog entry whose name is empty (a provider without a name, a preset imported blank, a model the catalog does not describe yet); `holdLastGood` accepted `''`, so the trigger painted a bare `⌘` pill and the effort control a bare `⚡` — the composer read as broken right after an approval reloaded the catalog. Blank values now count as unresolved, the label falls back to the model id, and the effort pill falls back to its default label.
+- Composer seat: the seat honours DSH's compaction contract (`[data-model-compact]` on the control row, `--dsh-composer-model-text-display`). When the row cannot fit the expanded controls it now collapses to its icon instead of holding a 204px trigger inside a row that had already given up — that mismatch squeezed the chip down to a stray glyph whenever the toolbar tightened (approval takeover, an extra trailing control, a narrower window). Compacted, the seat frees ~164px for the row.
+- Chips keep a minimum footprint (40px trigger, 30px effort button) so a mis-sized label can never degrade a control into an unclickable glyph.
+
 ## 0.17.0 - 2026-11-29
 
 - Renamed the package `dsa-preset` -> `dsh-preset` to match the repository: npm name, loader entry id, `/dsh-preset/api/*` routes, locale namespace, storage folder and log tags. Old localStorage keys (`dsa-preset:favorites|recents|efforts`) are read once and copied to the new names, so favorites and per-model reasoning effort survive the upgrade.
