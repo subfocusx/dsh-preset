@@ -32,7 +32,9 @@
 .dsa-close:hover { background: var(--dsw-alias-interactive-bg-hover); }
 .dsa-search-wrap { display: flex; align-items: center; gap: 9px; margin: 0 22px 12px; padding: 0 12px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 11px; background: var(--dsw-alias-bg-layer-1); }
 .dsa-search-wrap:focus-within { border-color: var(--dsw-alias-brand-primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-brand-primary) 22%, transparent); }
-.dsa-search-wrap input { flex: 1; min-width: 0; height: 38px; border: 0; outline: 0; background: transparent; color: var(--dsw-alias-label-primary); font: inherit; font-size: 14px; }
+.dsa-search-wrap input { flex: 1; min-width: 0; height: 38px; border: 0; border-radius: 0; outline: 0; box-shadow: none; background: transparent; color: var(--dsw-alias-label-primary); font: inherit; font-size: 14px; }
+/* The wrap paints the focus ring (`:focus-within`); a UA outline on the field adds a second pill that reads as an input overflowing the box. */
+.dsa-search-wrap input:focus, .dsa-search-wrap input:focus-visible { outline: 0; box-shadow: none; }
 .dsa-search-wrap input::placeholder { color: var(--dsw-alias-label-tertiary); }
 .dsa-search-wrap button { border: 0; background: transparent; color: var(--dsw-alias-label-tertiary); cursor: pointer; font-size: 18px; }
 .dsa-error { display: flex; align-items: center; gap: 12px; margin: 0 22px 10px; padding: 8px 10px; border-radius: 8px; background: var(--dsw-alias-state-error-secondary); color: var(--dsw-alias-state-error-primary); font-size: 12px; }
@@ -493,8 +495,6 @@
   .dsa-footer .dsa-effort { flex: 0 0 auto; width: 100%; }
   .dsa-footer .dsa-effort-select { flex: 0 0 auto; width: 100%; max-width: none; min-width: 0; }
   .dsa-footer .dsa-effort select { flex: 1; max-width: none; }
-  /* the search wrap already paints the focus ring; the UA ring doubles it */
-  .dsa-search-wrap input:focus-visible { outline: none; }
 }
 
 /* Composer effort chip on phones, declared last so it beats the base
