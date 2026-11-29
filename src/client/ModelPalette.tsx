@@ -190,11 +190,11 @@ function EffortSelect({ value, options, defaultLabel, label, disabled, compact =
     const activeName = compactActiveName
     const items: Array<{ id: string; name: string }> = [{ id: '', name: defaultLabel }, ...options]
     return (
-      <div ref={menuRef} className={`dsa-effort-select is-compact${disabled ? ' is-busy' : ''}${menuOpen ? ' is-open' : ''}`}>
+      <div ref={menuRef} className={`dsa-effort-select is-compact${disabled ? ' is-busy' : ''}${menuOpen ? ' is-open' : ''}${value === '' ? '' : ' is-set'}`}>
         <button
           type="button"
           className="dsa-effort-button"
-          style={effortWidth === null ? undefined : { width: effortWidth }}
+          style={effortWidth === null ? undefined : ({ '--dsa-effort-w': `${effortWidth}px` } as React.CSSProperties)}
           disabled={disabled}
           aria-label={label}
           aria-haspopup="listbox"
@@ -709,7 +709,7 @@ export function ModelPalette({ locked, available, directory, load, select, api, 
             compact
             value={displayEffort}
             options={displayOptions}
-            defaultLabel={t('palette.providerDefault')}
+            defaultLabel={phone ? t('palette.providerDefaultShort') : t('palette.providerDefault')}
             label={t('palette.effort')}
             disabled={effortBusy || !hasEffortControl}
             onChange={value => void chooseEffort(value)}

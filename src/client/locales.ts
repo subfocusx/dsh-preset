@@ -23,6 +23,7 @@ export const en = {
   'palette.failures': 'Some providers failed to load',
   'palette.shortcut': 'Alt+M to open anywhere',
   'palette.providerDefault': 'Provider default',
+  'palette.providerDefaultShort': 'Default',
   'palette.quickPresets': 'Presets (favorites)',
   'palette.quickEmpty': 'No favorites yet — star models in the full list',
   'palette.quickAll': 'All models…',

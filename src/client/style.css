@@ -402,7 +402,7 @@
 .dsa-launcher .dsa-trigger { height: 28px; border: 1px solid transparent; border-radius: 14px; }
 .dsa-launcher .dsa-trigger:hover:not(:disabled) { border-color: var(--dsw-alias-border-inverted); }
 .dsa-effort-select.is-compact { position: relative; flex: 0 0 auto; min-width: 0; padding: 0; border: 0; border-radius: 14px; background: transparent; }
-.dsa-effort-button { display: inline-flex; align-items: center; height: 28px; max-width: 170px; padding: 0 10px; border: 1px solid transparent; border-radius: 14px; background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; overflow: hidden; transition: width 0.18s ease; }
+.dsa-effort-button { display: inline-flex; align-items: center; height: 28px; width: var(--dsa-effort-w, auto); max-width: 170px; padding: 0 10px; border: 1px solid transparent; border-radius: 14px; background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; overflow: hidden; transition: width 0.18s ease; }
 .dsa-effort-inner { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .dsa-effort-button:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); border-color: var(--dsw-alias-border-inverted); color: var(--dsw-alias-label-primary); }
 .dsa-effort-button:focus-visible { outline: 2px solid var(--dsw-alias-border-l2); outline-offset: 1px; }
@@ -495,4 +495,22 @@
   .dsa-footer .dsa-effort select { flex: 1; max-width: none; }
   /* the search wrap already paints the focus ring; the UA ring doubles it */
   .dsa-search-wrap input:focus-visible { outline: none; }
+}
+
+/* Composer effort chip on phones, declared last so it beats the base
+   `width: var(--dsa-effort-w)` animation: "Default"/long labels must never
+   push tools + model + effort + send onto a second toolbar row. */
+@media (max-width: 560px) {
+  .dsa-effort-button { width: auto; max-width: 104px; }
+  .dsa-effort-inner { gap: 4px; min-width: 0; }
+  .dsa-effort-value { max-width: 64px; }
+}
+
+/* Below 380px the label cannot fit next to the model chip: the effort becomes
+   an icon button that opens the same list (each row still names its stop). */
+@media (max-width: 380px) {
+  .dsa-effort-button { max-width: 42px; padding: 0 5px; }
+  .dsa-effort-value { display: none; }
+  /* icon-only keeps the active stop visible: a dot marks a non-default effort */
+  .dsa-effort-select.is-compact.is-set .dsa-effort-button::after { content: ''; width: 4px; height: 4px; margin-left: 2px; border-radius: 50%; background: var(--dsw-alias-brand-primary); }
 }
